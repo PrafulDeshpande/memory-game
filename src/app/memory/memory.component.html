@@ -1,0 +1,24 @@
+<div class="grid-container">
+    <ng-container *ngIf="gridData">
+        <ng-container *ngFor="let row of gridData; let rowIndex = index">
+            <div class="grid-row">
+                <ng-container *ngFor="let cell of row; let colIndex = index">
+                    <button [disabled]="cell.isDisabled || allcellsDisabled" class="grid-cell"
+                        [ngClass]="{ 'removed': cell?.isRemoved, 'disabled': cell.isDisabled || allcellsDisabled }"
+                        (click)="onClick(rowIndex, colIndex)">
+                        <ng-container *ngIf="!cell?.isHidden && !cell?.isRemoved; else elseBlock">
+                            {{cell?.val}}
+                        </ng-container>
+                        <ng-template #elseBlock>
+                            <ng-container *ngIf="cell?.isRemoved; else hiddenIcon"></ng-container>
+                            <!-- Hidden but not removed → show icon -->
+                            <ng-template #hiddenIcon>
+                                <i class="bi bi-slash-square"></i>
+                            </ng-template>
+                        </ng-template>
+                    </button>
+                </ng-container>
+            </div>
+        </ng-container>
+    </ng-container>
+</div>

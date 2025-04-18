@@ -1,0 +1,28 @@
+.grid-container {
+  display: grid;
+  gap: 5px;
+}
+
+.grid-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+}
+
+.grid-cell {
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.grid-cell.removed {
+  background-color: transparent;
+  border: none;
+  cursor: default;
+}
+
+.grid-cell.disabled {
+  cursor: default;
+}
