@@ -1,0 +1,27 @@
+<!-- using BEM for defining styles  -->
+
+<div class="Container">
+    <button type="button" class="btn btn-light Container-right" (click)="onUndo()">Undo</button>
+    <button type="button" class="btn btn-light" [disabled]="redo.length===0" (click)="onRedo()">Redo</button>
+</div>
+
+<div class="Flex">
+    <ng-container *ngFor="let num of nums; let idx = index">
+        <button type="button" class="btn btn-secondary" (click)="onSubtractandAdd(num, '-')"> -{{num}}</button>
+    </ng-container>
+    <span>{{currentValue()}}</span>
+    <ng-container *ngFor="let num of nums; let idx = index">
+        <button type="button" class="btn btn-secondary" (click)="onSubtractandAdd(num, '+')">{{num}}</button>
+    </ng-container>
+</div>
+
+@if(undo.length !== 0){
+<h3>History</h3>
+<div class="history">
+    <ng-container *ngFor="let list of undo">
+        <span class="padding-right">{{list.after - list.before}} &nbsp;&nbsp;</span>
+        <span>({{list.before}} -> {{list.after}})</span>
+        <br>
+    </ng-container>
+</div>
+}

@@ -1,13 +1,9 @@
-<h1>Memory Game</h1>
+<a href="">Memory Game</a>
 
-<main class="main-content">
-  <div *ngIf="!loadGame; else gameBlock">
-    <p>Ready to play?</p>
-    <button (click)="onPlay()">
-      Play
-    </button>
-  </div>
-  <ng-template #gameBlock>
-    <app-memory [emptyCellsCount]="count" (countChange)="isEmpty($event)"></app-memory>
-  </ng-template>
-</main>
+<div>
+  <router-outlet></router-outlet>
+</div>
+
+
+<h2>Undoable Counter</h2>
+<app-counter />

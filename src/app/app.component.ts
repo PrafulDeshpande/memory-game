@@ -1,26 +1,17 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
-import { MemoryComponent } from './memory/memory.component';
+import { MemoryComponent } from './components/memory-game/memory/memory.component';
+import { CounterComponent } from './components/counter/counter.component';
+import { Routes } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, MemoryComponent, CommonModule],
+  imports: [CommonModule, CounterComponent, RouterOutlet],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  title = 'memory-game';
-  loadGame: boolean = false
-  count: number = 0
-  onPlay() {
-    this.loadGame = true;
-  }
-  isEmpty(_count: number) {
-    this.count = _count
-    if (this.count == 36) {
-      this.loadGame = false;
-    }
-  }
+  title = 'Fun with Angular';
 }

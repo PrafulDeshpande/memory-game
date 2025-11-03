@@ -7,10 +7,12 @@
                         [ngClass]="{ 'removed': cell?.isRemoved, 'disabled': cell.isDisabled || allcellsDisabled }"
                         (click)="onClick(rowIndex, colIndex)">
                         <ng-container *ngIf="!cell?.isHidden && !cell?.isRemoved; else elseBlock">
-                            {{cell?.val}}
+                            {{cell?.val}} 
+                            
                         </ng-container>
                         <ng-template #elseBlock>
-                            <ng-container *ngIf="cell?.isRemoved; else hiddenIcon"></ng-container>
+                            <ng-container *ngIf="cell?.isRemoved; else hiddenIcon">
+                            </ng-container>
                             <!-- Hidden but not removed → show icon -->
                             <ng-template #hiddenIcon>
                                 <i class="bi bi-slash-square"></i>

@@ -1,0 +1,31 @@
+.Container, h3 {
+  text-align: center;
+}
+
+.Container-right {
+  margin-right: 20px;
+}
+.Flex {
+  display: flex;
+  justify-content: space-evenly;
+  padding-top: 20px;
+}
+
+.history {
+  border: 1px solid black;
+  width: auto;
+  max-width: 20%; /* prevents it from getting too wide */
+  margin: 0 auto; /* ⬅️ horizontally centers the block */
+  text-align: center; /* centers text inside if you want */
+  padding: 10px;
+}
+
+.history div>span {
+  display: block; /* ⬅️ forces each span to appear on a new line */
+  margin: 5px 0;
+}
+
+.paddin-right{
+  padding-right: 10px;
+}
+
