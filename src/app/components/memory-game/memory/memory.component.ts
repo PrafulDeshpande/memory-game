@@ -3,8 +3,6 @@ import { CommonModule } from '@angular/common';
 import { timer, Subject, takeUntil } from 'rxjs';
 import { GridVal } from '../../../models/grid-val.model';
 
-
-
 @Component({
   selector: 'app-memory',
   standalone: true,
