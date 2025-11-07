@@ -1,0 +1,12 @@
+.sidebar {
+  overflow: hidden;
+}
+
+.btn-container {
+  display: flex;
+  justify-content: end;
+  padding: 10px 10px;
+}
+button {
+    width: 100px;
+}

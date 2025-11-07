@@ -1,0 +1,7 @@
+<div class="sidebar">
+    <div class="btn-container">
+        <button type="button" class="btn btn-secondary" (click)="onPlayPauseClick()">
+            {{playState ? 'Play': 'Pause'}}</button>
+    </div>
+    <scrolling-row [playState]="playState"></scrolling-row>
+</div>

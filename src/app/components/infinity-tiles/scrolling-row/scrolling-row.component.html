@@ -1,0 +1,33 @@
+<div class="scroll-wrapper">
+    <div #scrollTrackRow1 class="scroll-track" (mouseenter)="onRowHover(true, 'row1')"
+        (mouseleave)="onRowHover(false, 'row1')">
+        @for(img of puppies; track img; let idx = $index){
+        <img [src]="img" alt="Puppy Image" (mouseenter)="onImgHover(idx, true, 'row1')"
+            (mouseleave)="onImgHover(idx, false, 'row1')" (click)="onImgClick(idx, 'row1')" />
+        }
+        @for(img of puppies; track img; let idx = $index){
+        <img [src]="img" alt="Puppy Image" (mouseenter)="onImgHover(idx, true, 'row1')"
+            (mouseleave)="onImgHover(idx, false, 'row1')" (click)="onImgClick(idx, 'row1')" />
+        }
+    </div>
+</div>
+<!-- [style.animation-duration]="isHoveredRow1 ? scrollDuration.puppyScrollTime * 2 + 's': scrollDuration.puppyScrollTime + 's'" -->
+<div class="scroll-wrapper">
+    <div #scrollTrackRow2 class="scroll-track" (mouseenter)="onRowHover(true, 'row2')"
+        (mouseleave)="onRowHover(false, 'row2')">
+        @for(img of kittens; track img; let idx = $index){
+        <img [src]="img" alt="Cat Image" (click)="onImgClick(idx, 'row2')" (mouseenter)="onImgHover(idx, true, 'row2')"
+            (mouseleave)="onImgHover(idx, false, 'row2')" />
+        }
+        @for(img of kittens; track img; let idx = $index){
+        <img [src]="img" alt="Cat Image" (mouseenter)="onImgHover(idx, true, 'row2')"
+            (mouseleave)="onImgHover(idx, false, 'row2')" (click)="onImgClick(idx, 'row2')" />
+        }
+    </div>
+</div>
+
+@if(clickedImg.length > 0){
+<div class="img-display">
+    <img [src]="clickedImg" alt="Image">
+</div>
+}
